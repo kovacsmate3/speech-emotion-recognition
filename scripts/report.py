@@ -30,9 +30,13 @@ MODELS = {
     "bilstm": "BiLSTM on frame features",
     "bilstm_150_epochs": "BiLSTM, up to 150 epochs",
 }
-SHORT = {"svm": "SVM", "bilstm": "BiLSTM\n(40 epochs)", "bilstm_150_epochs": "BiLSTM\n(150 epochs)"}
-SHORT["svm"] = "SVM, all\nnon-test actors"
-SHORT["svm_train_actors_only"] = "SVM, BiLSTM's\ntraining actors"
+# Axis labels name what differs: training actors for the SVM, the epoch cap for the BiLSTM.
+SHORT = {
+    "svm": "SVM\n19-20 actors",
+    "svm_train_actors_only": "SVM\n14-15 actors",
+    "bilstm": "BiLSTM\n40 epochs",
+    "bilstm_150_epochs": "BiLSTM\n150 epochs",
+}
 PLOTTED = ("svm", "bilstm", "bilstm_150_epochs")
 FOLD_PLOT = ("svm", "svm_train_actors_only", "bilstm", "bilstm_150_epochs")
 METRIC_NAMES = {"accuracy": "Accuracy", "balanced_accuracy": "Balanced accuracy",
@@ -109,7 +113,7 @@ def fig_per_class(f1_tables, models):
         offset = (k - (len(models) - 1) / 2) * (width + gap)
         t = f1_tables[model].loc[CLASS_NAMES]
         ax.bar(x + offset, 100 * t["mean"], width, color=SERIES[model], zorder=2,
-               label=SHORT[model].replace("\n", " "))
+               label=SHORT[model].replace("\n", ", "))
         ax.errorbar(x + offset, 100 * t["mean"], yerr=100 * t["std"], fmt="none", ecolor=INK_2,
                     elinewidth=1, capsize=2, zorder=3)
     ax.set_xticks(x, CLASS_NAMES)
@@ -134,7 +138,7 @@ def fig_folds(folds, models):
         for x, m in zip(xs, models):
             ax.scatter(np.full(values.shape[1], x), values[x], s=36, color=SERIES[m], zorder=2,
                        edgecolors=SURFACE, linewidths=1.5)
-        ax.set_xticks(xs, [SHORT[m] for m in models], fontsize=8)
+        ax.set_xticks(xs, [SHORT[m] for m in models], fontsize=8.5)
         ax.set_xlim(-0.5, len(models) - 0.5)
         ax.set_title(METRIC_NAMES[metric], fontsize=10)
         ax.yaxis.grid(True, color=GRID, zorder=0)

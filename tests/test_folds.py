@@ -106,7 +106,7 @@ def test_check_splits_catches_leaks(splits, change):
         check_splits(broken)
 
 
-@pytest.mark.parametrize("model", ["svm", "bilstm", "svm_train_actors_only"])
+@pytest.mark.parametrize("model", ["svm", "svm_train_actors_only", "bilstm", "bilstm_150_epochs"])
 def test_saved_predictions_only_cover_test_actors(model):
     """Every prediction in results/ is for an actor the model did not train on."""
     pred_path = ROOT / "results" / model / "predictions.csv"
