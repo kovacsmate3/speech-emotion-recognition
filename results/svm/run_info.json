@@ -1,0 +1,35 @@
+{
+  "features": "eGeMAPSv02 functionals",
+  "n_features": 88,
+  "svm_params": {
+    "C": 3.0,
+    "kernel": "rbf",
+    "gamma": "scale",
+    "class_weight": "balanced"
+  },
+  "model": "svm",
+  "train_roles": [
+    "train",
+    "val"
+  ],
+  "early_stopping_roles": [],
+  "seeds": [
+    42
+  ],
+  "splits_file": "results/splits.csv",
+  "n_clips": 1440,
+  "classes": [
+    "angry",
+    "calm",
+    "disgust",
+    "fearful",
+    "happy",
+    "neutral",
+    "sad",
+    "surprised"
+  ],
+  "python": "3.12.13",
+  "scikit_learn": "1.9.1",
+  "run_date": "2026-11-16",
+  "wall_seconds": 0.6
+}

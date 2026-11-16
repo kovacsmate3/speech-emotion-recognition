@@ -1,0 +1,54 @@
+{
+  "features": "eGeMAPSv02 LLDs",
+  "n_features": 25,
+  "config": {
+    "max_seq_len": 600,
+    "batch_size": 32,
+    "hidden_size": 96,
+    "num_layers": 2,
+    "dropout": 0.5,
+    "learning_rate": 0.0001,
+    "weight_decay": 0.01,
+    "max_epochs": 150,
+    "early_stopping_patience": 10,
+    "early_stopping_min_delta": 0.002,
+    "grad_clip": 1.0,
+    "lr_factor": 0.5,
+    "lr_patience": 3,
+    "lr_threshold": 0.005,
+    "min_lr": 1e-05
+  },
+  "device": "cuda",
+  "device_name": "NVIDIA GeForce RTX 3060 Laptop GPU",
+  "torch": "2.14.1+cu126",
+  "cuda": "12.6",
+  "deterministic_algorithms": true,
+  "model": "bilstm",
+  "train_roles": [
+    "train"
+  ],
+  "early_stopping_roles": [
+    "val"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "splits_file": "results/splits.csv",
+  "n_clips": 1440,
+  "classes": [
+    "angry",
+    "calm",
+    "disgust",
+    "fearful",
+    "happy",
+    "neutral",
+    "sad",
+    "surprised"
+  ],
+  "python": "3.12.13",
+  "scikit_learn": "1.9.1",
+  "run_date": "2026-11-16",
+  "wall_seconds": 6871.3
+}
