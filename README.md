@@ -74,7 +74,8 @@ Inside each fold, 5 of the remaining actors are set aside as validation actors.
 - The **SVM** has no early stopping, so by default it trains on the training
   and validation actors together. The second row of the results table trains
   it on the training actors only, to match the BiLSTM.
-- Feature scaling is fitted on training actors only, for both models.
+- Feature scaling is fitted only on the actors a model trains on, never on
+  test actors.
 - These are the folds the submitted notebook used for the SVM; its BiLSTM split
   was fold 1. The folds are written out in [`src/ser/folds.py`](src/ser/folds.py)
   because scikit-learn 1.8 changed how `StratifiedGroupKFold` shuffles. A test
@@ -109,12 +110,13 @@ python scripts/report.py                # results/summary.md and figures/
 pytest
 ```
 
-On a laptop RTX 3060 each BiLSTM run takes about three minutes, so each of the
-two BiLSTM commands takes under an hour. The results here were produced with
-Python 3.12, PyTorch 2.14.1 (CUDA 12.6), scikit-learn 1.9.1 and openSMILE 2.6.0;
-`results/<model>/run_info.json` records the versions and settings for each run.
-On the same GPU and library versions the BiLSTM runs repeat exactly. Other
-hardware may give slightly different BiLSTM numbers.
+On a laptop RTX 3060 the two BiLSTM commands took 82 and 115 minutes
+(`wall_seconds` in each `run_info.json`). The results here were produced with
+Python 3.12, PyTorch 2.14.1 (CUDA 12.6), scikit-learn 1.9.1 and openSMILE 2.6.0.
+`results/<model>/run_info.json` records each run's settings and library
+versions, apart from openSMILE's. On the same GPU and library versions the
+BiLSTM runs repeat exactly. Other hardware may give slightly different BiLSTM
+numbers.
 
 ## Layout
 
