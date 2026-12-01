@@ -72,3 +72,48 @@ Epoch cap 150; training stops early after 10 epochs without a lower validation l
 | neutral | 33.7 ± 15.6 | 38.8 ± 15.6 | 32.6 ± 11.3 | 32.3 ± 11.0 |
 | sad | 34.5 ± 3.6 | 28.1 ± 4.4 | 12.1 ± 9.3 | 13.2 ± 9.6 |
 | surprised | 59.4 ± 6.3 | 54.4 ± 7.8 | 53.4 ± 8.0 | 53.9 ± 7.4 |
+
+## Confusion matrices (% of each true emotion)
+
+Test predictions pooled over the 5 actor folds, and over the seeds for a model
+trained with several, rounded to whole percent as in
+`figures/confusion_<model>.png`. Rows are the true emotion.
+
+### SVM on functionals
+
+| True | angry | calm | disgust | fearful | happy | neutral | sad | surprised |
+|---|---|---|---|---|---|---|---|---|
+| angry | 63 | 2 | 8 | 5 | 12 | 2 | 4 | 5 |
+| calm | 0 | 63 | 6 | 3 | 1 | 10 | 17 | 0 |
+| disgust | 8 | 6 | 42 | 10 | 11 | 3 | 8 | 10 |
+| fearful | 6 | 3 | 8 | 53 | 14 | 2 | 11 | 3 |
+| happy | 16 | 6 | 5 | 16 | 38 | 4 | 7 | 10 |
+| neutral | 1 | 27 | 3 | 3 | 10 | 33 | 18 | 4 |
+| sad | 4 | 14 | 11 | 14 | 10 | 8 | 33 | 4 |
+| surprised | 6 | 1 | 8 | 12 | 7 | 4 | 6 | 57 |
+
+### BiLSTM on frame features
+
+| True | angry | calm | disgust | fearful | happy | neutral | sad | surprised |
+|---|---|---|---|---|---|---|---|---|
+| angry | 67 | 1 | 9 | 3 | 9 | 2 | 1 | 6 |
+| calm | 1 | 60 | 5 | 1 | 3 | 21 | 9 | 1 |
+| disgust | 11 | 4 | 40 | 6 | 11 | 6 | 6 | 17 |
+| fearful | 12 | 7 | 10 | 42 | 11 | 3 | 3 | 12 |
+| happy | 19 | 3 | 7 | 14 | 32 | 9 | 2 | 15 |
+| neutral | 2 | 30 | 10 | 0 | 8 | 41 | 4 | 6 |
+| sad | 3 | 28 | 16 | 12 | 6 | 16 | 9 | 10 |
+| surprised | 9 | 2 | 6 | 9 | 9 | 2 | 4 | 60 |
+
+### BiLSTM, up to 150 epochs
+
+| True | angry | calm | disgust | fearful | happy | neutral | sad | surprised |
+|---|---|---|---|---|---|---|---|---|
+| angry | 67 | 1 | 10 | 3 | 10 | 2 | 2 | 6 |
+| calm | 1 | 58 | 5 | 2 | 2 | 22 | 10 | 1 |
+| disgust | 10 | 3 | 42 | 5 | 12 | 5 | 7 | 16 |
+| fearful | 12 | 7 | 10 | 42 | 11 | 3 | 4 | 12 |
+| happy | 19 | 3 | 7 | 14 | 33 | 9 | 2 | 14 |
+| neutral | 2 | 30 | 10 | 0 | 8 | 40 | 5 | 6 |
+| sad | 3 | 28 | 17 | 12 | 6 | 15 | 10 | 10 |
+| surprised | 9 | 2 | 6 | 8 | 9 | 2 | 4 | 60 |

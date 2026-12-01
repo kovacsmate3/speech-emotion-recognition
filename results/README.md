@@ -9,7 +9,7 @@ Everything here is written by the scripts in `scripts/`; nothing is edited by ha
 | `<model>/predictions.csv` | `run_cv.py` | true and predicted emotion for every test clip |
 | `<model>/run_info.json` | `run_cv.py` | settings, library versions, device |
 | `bilstm*/training_log.csv` | `run_cv.py` | loss and accuracy per epoch for every BiLSTM run |
-| `summary.csv`, `summary.md` | `report.py` | mean ± std over folds, per-fold tables |
+| `summary.csv`, `summary.md` | `report.py` | mean ± std over folds, per-fold tables; `summary.md` also has the confusion matrices |
 | `per_class_f1.csv` | `report.py` | F1 per emotion, mean ± std over folds |
 | `svm_minus_bilstm.csv` | `report.py` | per-fold score difference between the two models |
 

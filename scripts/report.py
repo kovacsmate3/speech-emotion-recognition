@@ -80,14 +80,23 @@ def pct(x):
     return f"{100 * x:.1f}"
 
 
+def confusion(preds):
+    """For each true emotion, the share of its clips given each label, pooled over folds and seeds."""
+    return confusion_matrix(preds["true"], preds["pred"], labels=CLASS_NAMES, normalize="true")
+
+
+def whole_pct(x):
+    return f"{100 * x:.0f}"
+
+
 def fig_confusion(preds, model, n_seeds):
-    cm = confusion_matrix(preds["true"], preds["pred"], labels=CLASS_NAMES, normalize="true")
+    cm = confusion(preds)
     fig, ax = plt.subplots(figsize=(5.6, 5.4))
     cmap = matplotlib.colors.LinearSegmentedColormap.from_list("blues", BLUES)
     ax.imshow(cm, cmap=cmap, vmin=0, vmax=1)
     for i in range(len(CLASS_NAMES)):
         for j in range(len(CLASS_NAMES)):
-            ax.text(j, i, f"{100 * cm[i, j]:.0f}", ha="center", va="center", fontsize=9,
+            ax.text(j, i, whole_pct(cm[i, j]), ha="center", va="center", fontsize=9,
                     color="white" if cm[i, j] > 0.45 else INK)
     ax.set_xticks(range(8), CLASS_NAMES, rotation=40, ha="right")
     ax.set_yticks(range(8), CLASS_NAMES)
@@ -239,6 +248,19 @@ def main() -> None:
     for c in CLASS_NAMES:
         lines.append(f"| {c} | " + " | ".join(
             f"{pct(f1_tables[m].loc[c, 'mean'])} ± {pct(f1_tables[m].loc[c, 'std'])}" for m in available) + " |")
+
+    lines += ["", "## Confusion matrices (% of each true emotion)", "",
+              "Test predictions pooled over the 5 actor folds, and over the seeds for a model",
+              "trained with several, rounded to whole percent as in",
+              "`figures/confusion_<model>.png`. Rows are the true emotion."]
+    for m in PLOTTED:
+        if m in available:
+            cm = confusion(preds[m])
+            lines += ["", f"### {MODELS[m]}", "",
+                      "| True | " + " | ".join(CLASS_NAMES) + " |",
+                      "|---|" + "---|" * len(CLASS_NAMES)]
+            lines += [f"| {c} | " + " | ".join(whole_pct(v) for v in cm[i]) + " |"
+                      for i, c in enumerate(CLASS_NAMES)]
     (RESULTS / "summary.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
     for m in PLOTTED:
